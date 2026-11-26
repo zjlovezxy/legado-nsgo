@@ -1,0 +1,40 @@
+{
+  "bookSourceName": "本地演示源",
+  "bookSourceUrl": "http://127.0.0.1:8099",
+  "bookSourceGroup": "测试",
+  "enabled": true,
+  "enabledExplore": false,
+  "searchUrl": "/search.php?key={{key}}&page={{page}}",
+  "ruleSearch": {
+    "bookList": ".result-item",
+    "name": ".book-name@text",
+    "author": ".author@text",
+    "kind": ".kind@text",
+    "wordCount": ".word-count@text",
+    "lastChapter": ".last-chapter@text",
+    "intro": ".intro@text",
+    "coverUrl": "img.lazy@data-src",
+    "bookUrl": ".book-name@href"
+  },
+  "ruleBookInfo": {
+    "name": ".book-name@text",
+    "author": ".author span@text",
+    "kind": ".kind@text",
+    "wordCount": ".word-count@text",
+    "lastChapter": ".last-chapter a@text",
+    "intro": "#intro@text",
+    "coverUrl": "#cover@src",
+    "tocUrl": "@js:baseUrl + 'toc.html'"
+  },
+  "ruleToc": {
+    "chapterList": "dd",
+    "chapterName": "a@text",
+    "chapterUrl": "a@href",
+    "nextTocUrl": ".next@href",
+    "isVolume": "tag.dt##.*"
+  },
+  "ruleContent": {
+    "content": "#content p@text",
+    "replaceRegex": "本章由.*?首发"
+  }
+}
