@@ -1,6 +1,7 @@
 package main
 
 import (
+	"strings"
 	"time"
 
 	"github.com/nsgo-dev/nsgo/core"
@@ -182,11 +183,14 @@ func articleRow(cx *core.Scope, app *AppState, art model.RssArticle) core.Node {
 // originNameOf resolves an article's source name.
 func originNameOf(app *AppState, art model.RssArticle) string {
 	for _, s := range app.rssSources.GetUntracked() {
-		if s.SourceUrl == art.Origin {
+		if s.SourceUrl != art.Origin {
+			continue
+		}
+		if strings.TrimSpace(s.SourceName) != "" {
 			return s.SourceName
 		}
 	}
-	return art.Origin
+	return hostOf(art.Origin)
 }
 
 // formatWhen renders a timestamp relative to now.

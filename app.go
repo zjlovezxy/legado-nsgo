@@ -316,6 +316,16 @@ func (a *AppState) addToShelf(sb model.SearchBook) {
 	})
 }
 
+// hasBook reports whether url is already on the shelf.
+func (a *AppState) hasBook(url string) bool {
+	for _, b := range a.shelf.Get() {
+		if b.BookUrl == url {
+			return true
+		}
+	}
+	return false
+}
+
 func (a *AppState) removeBook(b model.Book) {
 	if err := a.store.DeleteBook(b.BookUrl); err != nil {
 		a.notify("删除失败: " + err.Error())

@@ -244,6 +244,12 @@ func searchResults(cx *core.Scope, app *AppState) core.Node {
 				return core.View{}
 			}
 			sb := results[i]
+			onShelf := app.hasBook(sb.BookUrl)
+			action := ui.Button{Text: "加入", Variant: ui.ButtonSecondary,
+				OnPress: func() { app.addToShelf(sb) }}
+			if onShelf {
+				action = ui.Button{Text: "已在书架", Variant: ui.ButtonGhost, Disabled: func() bool { return true }}
+			}
 			return ui.Press{
 				OnPress: func() { app.addToShelf(sb) },
 				Style: core.Style{
@@ -260,8 +266,7 @@ func searchResults(cx *core.Scope, app *AppState) core.Node {
 							Style:     core.Style{FontSize: 12},
 							StyleFunc: func() core.Style { return core.Style{Color: colors.Muted()} }},
 					).withFlex(),
-					ui.Button{Text: "加入", Variant: ui.ButtonSecondary,
-						OnPress: func() { app.addToShelf(sb) }},
+					action,
 				},
 			}
 		},

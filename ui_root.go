@@ -120,8 +120,8 @@ func tabBar(cx *core.Scope, app *AppState) core.Node {
 		nodes = append(nodes, ui.Press{
 			OnPress: func() { app.switchTab(it.id) },
 			Style: core.Style{
-				FlexGrow: 1, Padding: core.Symmetric(6, 0), CornerRadius: 12, Gap: 3,
-				AlignItems: core.AlignCenter,
+				FlexGrow: 1, Padding: core.Symmetric(7, 10), CornerRadius: 14, Gap: 3,
+				AlignItems: core.AlignCenter, Height: core.Pt(50),
 			},
 			StyleFunc: func() core.Style {
 				if active {
@@ -151,7 +151,7 @@ func tabBar(cx *core.Scope, app *AppState) core.Node {
 	return core.View{
 		Style: core.Style{
 			Direction: core.Row, AlignItems: core.AlignCenter, Gap: 6,
-			Padding: core.Edges{Top: 6, Bottom: 8, Left: 16, Right: 16},
+			Padding: core.Edges{Top: 8, Bottom: 10, Left: 16, Right: 16},
 			Borders: core.Edges{Top: 1}, FlexShrink: 0,
 		},
 		StyleFunc: func() core.Style {

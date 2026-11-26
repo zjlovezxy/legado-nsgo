@@ -1,6 +1,7 @@
 package main
 
 import (
+	"net/url"
 	"strings"
 
 	"github.com/nsgo-dev/nsgo/core"
@@ -86,6 +87,15 @@ func (v flexView) withFlex() core.View {
 }
 
 // cardStyle is the shared rounded panel look.
+// hostOf is the host of a URL, for labels that want something shorter.
+func hostOf(raw string) string {
+	u, err := url.Parse(raw)
+	if err != nil || u.Host == "" {
+		return raw
+	}
+	return u.Host
+}
+
 // paper is the reader's page colour, warmer than the app's background.
 func paper(cx *core.Scope) core.Color { return cx.Palette().Colors["paper"] }
 
