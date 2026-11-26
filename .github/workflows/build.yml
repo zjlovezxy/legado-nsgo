@@ -46,10 +46,18 @@ jobs:
           sudo apt-get install -y libgtk-4-dev libpango1.0-dev libcairo2-dev
       - name: Build ${{ matrix.target }}
         run: go tool nsgo build -target ${{ matrix.target }} -output dist
+      - name: Package
+        run: |
+          mkdir -p dist/releases
+          for d in dist/*/; do
+            name=$(basename "$d")
+            [ "$name" = "releases" ] && continue
+            (cd dist && zip -qr "releases/${name}.zip" "$name")
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: legado-${{ matrix.target }}
-          path: dist/
+          path: dist/releases/
           if-no-files-found: error
 
   macos:
@@ -68,10 +76,18 @@ jobs:
       # macOS builds are signed ad hoc by nsgo, so they need a Mac to codesign.
       - name: Build ${{ matrix.target }}
         run: go tool nsgo build -target ${{ matrix.target }} -output dist
+      - name: Package
+        run: |
+          mkdir -p dist/releases
+          for d in dist/*/; do
+            name=$(basename "$d")
+            [ "$name" = "releases" ] && continue
+            (cd dist && zip -qr "releases/${name}.zip" "$name")
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: legado-${{ matrix.target }}
-          path: dist/
+          path: dist/releases/
           if-no-files-found: error
 
   android:
@@ -103,8 +119,9 @@ jobs:
         with:
           path: artifacts
           merge-multiple: true
+      - name: Show assets
+        run: ls -lh artifacts
       - uses: softprops/action-gh-release@v2
         with:
-          files: |
-            artifacts/releases/*
+          files: artifacts/*
           generate_release_notes: true
