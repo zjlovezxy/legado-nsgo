@@ -52,7 +52,9 @@ jobs:
           for d in dist/*/; do
             name=$(basename "$d")
             [ "$name" = "releases" ] && continue
-            (cd dist && zip -qr "releases/${name}.zip" "$name")
+            # GitHub sanitises non-ASCII asset names, so zip under an ASCII name.
+            ascii=$(printf '%s' "$name" | sed 's/^[^-]*-//')
+            (cd dist && zip -qr "releases/legado-${ascii}.zip" "$name")
           done
       - uses: actions/upload-artifact@v4
         with:
@@ -82,7 +84,9 @@ jobs:
           for d in dist/*/; do
             name=$(basename "$d")
             [ "$name" = "releases" ] && continue
-            (cd dist && zip -qr "releases/${name}.zip" "$name")
+            # GitHub sanitises non-ASCII asset names, so zip under an ASCII name.
+            ascii=$(printf '%s' "$name" | sed 's/^[^-]*-//')
+            (cd dist && zip -qr "releases/legado-${ascii}.zip" "$name")
           done
       - uses: actions/upload-artifact@v4
         with:
